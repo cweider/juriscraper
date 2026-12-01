@@ -7,6 +7,8 @@ Reviewer:
 
 import re
 
+from typing_extensions import override
+
 from juriscraper.lib.string_utils import convert_date_string
 from juriscraper.OpinionSite import OpinionSite
 
@@ -49,17 +51,21 @@ class Site(OpinionSite):
                 }
             )
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return [opinion["name"] for opinion in self.opinions]
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return [opinion["url"] for opinion in self.opinions]
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         return [opinion["date"] for opinion in self.opinions]
 
     def _get_summaries(self):
         return [opinion["summary"] for opinion in self.opinions]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.opinions)

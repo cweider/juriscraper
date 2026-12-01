@@ -63,21 +63,26 @@ class OpinionSiteLinear(OpinionSite):
             "Must implement _process_html() on OpinionSiteLinear child"
         )
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return [case["name"] for case in self.cases]
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return [case["url"] for case in self.cases]
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         return [convert_date_string(case["date"]) for case in self.cases]
 
-    def _get_date_filed_is_approximate(self):
+    @override
+    def _get_date_filed_is_approximate(self) -> list:
         return [
             case.get("date_filed_is_approximate", False) for case in self.cases
         ]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         # first try to use status values set in cases dictionary
         try:
             return [case["status"] for case in self.cases]

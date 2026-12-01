@@ -11,6 +11,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.lib.string_utils import titlecase
 from juriscraper.OpinionSite import OpinionSite
@@ -22,14 +23,16 @@ class Site(OpinionSite):
         self.court_id = self.__module__
         self.url = "https://ecf.dcd.uscourts.gov/cgi-bin/Opinions.pl?2013"
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         # There are often multiple documents and hence urls for each case.
         # This requires us to pad every other metadata field to match the
         # number of urls we find here.
         path = "//table[2]//tr[position()>0]/td[3]/a/@href"
         return list(self.html.xpath(path))
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         casenames = []
         rowpath = "//table[2]//tr[position()>0]"
         cnpath = "./td[2]//text()[preceding-sibling::br]"
@@ -44,7 +47,8 @@ class Site(OpinionSite):
                 casenames.extend([case_name] * count)
         return casenames
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         dates = []
         rowpath = "//table[2]//tr[position()>0]"
         datepath = "./td[1]/text()"
@@ -61,7 +65,8 @@ class Site(OpinionSite):
                 dates.extend([date_object] * count)
         return dates
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
     def _get_docket_numbers(self):

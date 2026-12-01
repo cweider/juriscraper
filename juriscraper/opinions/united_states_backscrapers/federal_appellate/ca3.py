@@ -2,6 +2,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.AbstractSite import logger
 from juriscraper.OpinionSite import OpinionSite
@@ -67,7 +68,8 @@ class Site(OpinionSite):
             html_trees.append(html_tree)
         return html_trees
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         data = []
         for html_tree in self.html:
             try:
@@ -76,7 +78,8 @@ class Site(OpinionSite):
                 data.append("")
         return data
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         data = []
         for html_tree in self.html:
             try:
@@ -85,7 +88,8 @@ class Site(OpinionSite):
                 data.append("")
         return data
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         data = []
         for html_tree in self.html:
             try:
@@ -114,7 +118,8 @@ class Site(OpinionSite):
                 data.append("")
         return data
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         data = []
         for html_tree in self.html:
             try:

@@ -30,6 +30,13 @@
       "severity": "error"
     },
     {
+      "column": 30,
+      "path": "juriscraper/OpinionSite.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `OpinionSite` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
       "column": 12,
       "path": "juriscraper/lib/auth_utils.py",
       "name": "missing-attribute",
@@ -366,6 +373,34 @@
       "severity": "error"
     },
     {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states/federal_appellate/ca3_p.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states/federal_appellate/ca3_p.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "juriscraper/opinions/united_states/federal_appellate/ca3_p.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "juriscraper/opinions/united_states/federal_appellate/ca3_p.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
       "column": 20,
       "path": "juriscraper/opinions/united_states/federal_appellate/ca4.py",
       "name": "unsupported-operation",
@@ -536,6 +571,34 @@
     {
       "column": 17,
       "path": "juriscraper/opinions/united_states/federal_special/cavc.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states/federal_special/cit.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states/federal_special/cit.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states/federal_special/cit.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "juriscraper/opinions/united_states/federal_special/cit.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
       "severity": "error"
@@ -867,6 +930,13 @@
       "path": "juriscraper/opinions/united_states/state/indctapp_reclassified.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states/state/iowa.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_dates`",
       "severity": "error"
     },
     {
@@ -1759,6 +1829,580 @@
       "severity": "error"
     },
     {
+      "column": 1,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_appellate/ca10.py",
+      "name": "untyped-import",
+      "concise_description": "Cannot find type stubs for module `dateutil.rrule`",
+      "severity": "warn"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_appellate/ca10.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 29,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_appellate/ca3.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `Literal['']` is not assignable to parameter `object` with type `date` in function `list.append`",
+      "severity": "error"
+    },
+    {
+      "column": 1,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_appellate/cadc.py",
+      "name": "untyped-import",
+      "concise_description": "Cannot find type stubs for module `dateutil.rrule`",
+      "severity": "warn"
+    },
+    {
+      "column": 48,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_appellate/cadc.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_district/dcd_2013.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_district/dcd_2013.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_district/dcd_2013.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_district/dcd_2013.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/armfor_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_1999.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_1999.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_1999.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_1999.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2000.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2000.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2000.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2000.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2001.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2001.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2001.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2001.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2002.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2002.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2002.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2002.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2003.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2003.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2003.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2003.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2004.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2006.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2006.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2006.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2006.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2007.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2007.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2007.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2007.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2008.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2008.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2008.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2008.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2009.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2010.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2010.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2010.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2010.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2012.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2012.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2012.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "juriscraper/opinions/united_states_backscrapers/federal_special/cit_2012.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 25,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_civil.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 39,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_civil.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `group`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_civil.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 18,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_civil.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 31,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_civil.py",
+      "name": "unbound-name",
+      "concise_description": "`case_date` may be uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_civil.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 38,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/idahoctapp_u.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
+      "column": 1,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ill.py",
+      "name": "untyped-import",
+      "concise_description": "Cannot find type stubs for module `dateutil`",
+      "severity": "warn"
+    },
+    {
+      "column": 26,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 13,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind.py",
+      "name": "bad-argument-type",
+      "concise_description": "Argument `date` is not assignable to parameter `object` with type `str` in function `list.append`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 28,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 21,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/ind_2005.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
+      "severity": "error"
+    },
+    {
       "column": 20,
       "path": "juriscraper/opinions/united_states_backscrapers/state/mass.py",
       "name": "missing-attribute",
@@ -1773,6 +2417,13 @@
       "severity": "error"
     },
     {
+      "column": 15,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "bad-override",
+      "concise_description": "Class member `Site._get_download_urls` overrides parent class `Site` in an inconsistent manner",
+      "severity": "error"
+    },
+    {
       "column": 25,
       "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
       "name": "missing-attribute",
@@ -1784,6 +2435,62 @@
       "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
       "name": "missing-attribute",
       "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 25,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 17,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 20,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 43,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "unbound-name",
+      "concise_description": "`dt` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 22,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `NoneType` has no attribute `xpath`",
+      "severity": "error"
+    },
+    {
+      "column": 43,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "unbound-name",
+      "concise_description": "`dt` is uninitialized",
+      "severity": "error"
+    },
+    {
+      "column": 36,
+      "path": "juriscraper/opinions/united_states_backscrapers/state/nd.py",
+      "name": "missing-attribute",
+      "concise_description": "Object of class `Site` has no attribute `case_names`",
       "severity": "error"
     },
     {

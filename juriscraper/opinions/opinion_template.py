@@ -32,7 +32,8 @@ class Site(OpinionSite):
     Remove this comment before submission.
     """
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         """
         This is an example of a basic piece of meta data accessible with a
         simple XPath query.
@@ -45,7 +46,8 @@ class Site(OpinionSite):
         path = "//path/to/text/text()"
         return list(self.html.xpath(path))
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         """
         This example demonstrates how to extract text from an element that
         may contain other elements.
@@ -66,7 +68,8 @@ class Site(OpinionSite):
             case_names.append(titlecase(s))
         return case_names
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         """
         This is an example of a date field. Note that the format string
         will likely need to be updated to  match the date formats
@@ -79,7 +82,8 @@ class Site(OpinionSite):
             for date_string in self.html.xpath(path)
         ]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         """
         In most cases, this field should be normalized to either
         'Published' or 'Unpublished', as below.

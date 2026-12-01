@@ -2,6 +2,7 @@ import time
 from datetime import date
 
 from dateutil.rrule import MONTHLY, rrule
+from typing_extensions import override
 
 from juriscraper.OpinionSite import OpinionSite
 
@@ -20,21 +21,24 @@ class Site(OpinionSite):
             )
         ]
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return list(
             self.html.xpath(
                 "//div[@class='row-entry'][position() mod 2 = 1]/span[2]/text()"
             )
         )
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(
             self.html.xpath(
                 "//div[@class='row-entry'][position() mod 2 = 1]/span[1]/a/@href"
             )
         )
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         return [
             date.fromtimestamp(
                 time.mktime(time.strptime(date_string, "%m/%d/%Y"))
@@ -51,7 +55,8 @@ class Site(OpinionSite):
             )
         )
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published" for _ in range(len(self.case_names))]
 
     async def _download_backwards(self, d):

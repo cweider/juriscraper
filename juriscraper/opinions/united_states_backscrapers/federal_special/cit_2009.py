@@ -2,6 +2,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.opinions.united_states_backscrapers.federal_special import (
     cit_2010,
@@ -14,7 +15,8 @@ class Site(cit_2010.Site):
         self.url = "http://www.cit.uscourts.gov/SlipOpinions/SlipOps-2009.html"
         self.court_id = self.__module__
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         case_dates = []
         for e in self.html.xpath("//table[3]/tr/td[3][../td/a]"):
             date_string = html.tostring(

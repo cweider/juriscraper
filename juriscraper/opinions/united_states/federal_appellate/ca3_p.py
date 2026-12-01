@@ -3,6 +3,8 @@
 that has incomplete meta data. You can see it in the example document.
 """
 
+from typing_extensions import override
+
 from juriscraper.lib.string_utils import convert_date_string
 from juriscraper.OpinionSite import OpinionSite
 
@@ -13,13 +15,16 @@ class Site(OpinionSite):
         self.url = "http://www2.ca3.uscourts.gov/recentop/week/recprec.htm"
         self.court_id = self.__module__
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return list(self.html.xpath('//a[contains(@href, "opinarch")]/text()'))
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath('//a[contains(@href, "opinarch")]/@href'))
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         dates = []
         for text_string in self.html.xpath("//text()"):
             if not text_string.lower().startswith("filed"):
@@ -37,7 +42,8 @@ class Site(OpinionSite):
             docket_numbers.append(text_string.split(" ")[3])
         return docket_numbers
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         statuses = []
         for _ in range(len(self.case_names)):
             if "recprec" in self.url:

@@ -4,6 +4,8 @@ Court Contact: https://www.supremecourt.gov/contact/contact_webmaster.aspx
 
 from datetime import date
 
+from typing_extensions import override
+
 from juriscraper.AbstractSite import logger
 from juriscraper.lib.exceptions import InsanityException
 from juriscraper.lib.string_utils import convert_date_string
@@ -128,13 +130,16 @@ class Site(OpinionSite):
                     case[f"{label}_Url"] = href[0]
         return case
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return [case["Name"] for case in self.cases]
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return [case["Name_Url"] for case in self.cases]
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         return [convert_date_string(case["Date"]) for case in self.cases]
 
     def _get_docket_numbers(self):
@@ -143,7 +148,8 @@ class Site(OpinionSite):
     def _get_judges(self):
         return [case["judge"] for case in self.cases]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return [self.precedential] * len(self.cases)
 
     async def _download_backwards(self, d):

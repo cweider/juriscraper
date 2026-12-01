@@ -6,6 +6,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.OpinionSite import OpinionSite
 
@@ -17,7 +18,8 @@ class Site(OpinionSite):
         self.url = "http://www.cit.uscourts.gov/SlipOpinions/SlipOps-2008.html"
         self.court_id = self.__module__
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(
             self.html.xpath(
                 "//table[3]/tr[position() > 1]/td[1]/a/@href | //table[3]/tr[position() > 1]/td[1]/font/a/@href"
@@ -31,7 +33,8 @@ class Site(OpinionSite):
             neutral_citations.append(s)
         return neutral_citations
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         case_names = []
         for e in self.html.xpath("//table[3]/tr[position() > 1]/td[2]"):
             t = html.tostring(e, method="text", encoding="unicode")
@@ -45,7 +48,8 @@ class Site(OpinionSite):
                 case_names.append(t.strip())
         return case_names
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         statuses = []
         for e in self.html.xpath("//table[3]/tr[position() > 1]/td[2]"):
             s = (
@@ -62,7 +66,8 @@ class Site(OpinionSite):
     # This does not capture the release dates for the errata documents.
     # The errata release date is listed in column 2. This will use the original
     # release date instead.
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         case_dates = []
         for e in self.html.xpath("//table[3]/tr[position() > 1]/td[3]"):
             if (

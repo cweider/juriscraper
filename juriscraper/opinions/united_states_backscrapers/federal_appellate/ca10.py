@@ -2,6 +2,7 @@ import time
 from datetime import date
 
 from dateutil.rrule import DAILY, rrule
+from typing_extensions import override
 
 from juriscraper.OpinionSite import OpinionSite
 
@@ -26,15 +27,18 @@ class Site(OpinionSite):
             "//table[contains(concat('', @class, ''), 'search-results')]//tr"
         )
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return list(
             self.html.xpath(f"{self.base}/td[@class='case-name']/text()")
         )
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath(f"{self.base}/td[@class='link']/a/@href"))
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         # ex: Nov-02-1995
         return [
             date.fromtimestamp(
@@ -50,7 +54,8 @@ class Site(OpinionSite):
             self.html.xpath(f"{self.base}/td[@class='case-no']/text()")
         )
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
     def _get_lower_courts(self):

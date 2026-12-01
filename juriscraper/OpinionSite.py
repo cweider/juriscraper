@@ -75,15 +75,15 @@ class OpinionSite(AbstractSite):
         # Common in bankruptcy cases where there are adversary proceedings.
         return None
 
-    def _get_download_urls(self):
+    def _get_download_urls(self) -> list:
         raise NotImplementedError(
             "`_get_download_urls()` must be implemented."
         )
 
-    def _get_case_dates(self):
+    def _get_case_dates(self) -> list:
         raise NotImplementedError("`_get_case_dates()` must be implemented.")
 
-    def _get_case_names(self):
+    def _get_case_names(self) -> list:
         raise NotImplementedError("`_get_case_names()` must be implemented.")
 
     def _get_causes(self):
@@ -128,7 +128,7 @@ class OpinionSite(AbstractSite):
     def _get_lower_court_numbers(self):
         return None
 
-    def _get_precedential_statuses(self):
+    def _get_precedential_statuses(self) -> list:
         raise NotImplementedError(
             "`_get_precedential_statuses()` must be implemented."
         )
@@ -172,5 +172,5 @@ class OpinionSite(AbstractSite):
         """
         return {}
 
-    def _get_date_filed_is_approximate(self):
+    def _get_date_filed_is_approximate(self) -> list:
         return [False] * len(self.case_names)

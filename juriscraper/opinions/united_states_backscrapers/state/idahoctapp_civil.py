@@ -4,6 +4,7 @@ from datetime import date
 
 import httpx
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.AbstractSite import (
     MissingRequestResponseException,
@@ -33,7 +34,8 @@ class Site(OpinionSite):
             raise UnexpectedRequestResponseException
         self.request["response"].encoding = "ISO-8859-1"
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         case_names = []
         for xelement in self.html.xpath('//li[@class="MsoNormal"]/span/a[1]'):
             # Our text nodes are randomly surrounded by HTML spans, so we start
@@ -59,12 +61,14 @@ class Site(OpinionSite):
 
         return case_names
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(
             self.html.xpath('//li[@class="MsoNormal"]/span/a[1]/@href')
         )
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         case_dates = []
         for e in self.html.xpath('//li[@class="MsoNormal"]/span/a[1]'):
             s = html.tostring(e, method="text", encoding="unicode")
@@ -82,5 +86,6 @@ class Site(OpinionSite):
             case_dates.append(case_date)
         return case_dates
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)

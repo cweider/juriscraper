@@ -42,16 +42,20 @@ class Site(OpinionSite):
                 proceed = False
         return None
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return [case["name"] for case in self.cases]
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return [case["url"] for case in self.cases]
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         return [convert_date_string(case["date"]) for case in self.cases]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_dates)
 
     def _get_docket_numbers(self):

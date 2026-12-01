@@ -5,6 +5,7 @@ from datetime import datetime
 
 from dateutil import parser
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.AbstractSite import logger
 from juriscraper.OpinionSite import OpinionSite
@@ -27,16 +28,19 @@ class Site(OpinionSite):
         self.docket_numbers_path = None
         self.neutral_citations_path = None
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath(self.download_url_path))
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return [
             " ".join(i.strip() for i in e.xpath(".//text()")).strip()
             for e in self.html.xpath(self.case_name_path)
         ]
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         if self.year <= 2006:
             case_dates = []
             for e in self.html.xpath(self.case_dates_path):
@@ -63,7 +67,8 @@ class Site(OpinionSite):
 
         return case_dates
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         statuses = []
         for e in self.html.xpath(self.precedential_statuses_path):
             s = html.tostring(e, method="text", encoding="unicode")

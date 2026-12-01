@@ -2,6 +2,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.opinions.united_states.federal_special import cit
 
@@ -12,13 +13,15 @@ class Site(cit.Site):
         self.url = "http://www.cit.uscourts.gov/SlipOpinions/SlipOps-2012.html"
         self.court_id = self.__module__
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath("//table[4]//tr/td[1]//a/@href"))
 
     def _get_citations(self):
         return list(self.html.xpath("//table[4]//tr/td[1]//a/text()"))
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         # Exclude confidential rows by ensuring there is a sibling row that
         # contains an anchor (which confidential cases do not)
         # There is also one stray case within a <p> tag we have to catch.
@@ -28,10 +31,12 @@ class Site(cit.Site):
             )
         )
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         # This does not capture the release dates for the errata documents.
         # The errata release date is listed in column 2. This will use the
         # original release date instead.

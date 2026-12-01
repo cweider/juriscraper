@@ -4,6 +4,8 @@
 import re
 from datetime import date, datetime
 
+from typing_extensions import override
+
 from juriscraper.opinions.united_states.state import nd
 
 
@@ -42,7 +44,8 @@ class Site(nd.Site):
             seed = list(self.html.xpath(path))
         return [await fetcher(case) for case in seed]
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         if self.crawl_date >= date(1998, 10, 1):
             path = '//a[contains(@href, "/court/opinions/")]/text()'
             return list(self.html.xpath(path))
@@ -57,7 +60,8 @@ class Site(nd.Site):
             return case_names
         return list(names)
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         # A tricky one. We get the case dates, but each can have different number of cases below it, so we have to
         # count them.
         case_dates = []
@@ -93,7 +97,8 @@ class Site(nd.Site):
                         continue
         return case_dates
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
     def _get_docket_numbers(self):

@@ -2,6 +2,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.opinions.united_states.federal_special import cit
 
@@ -12,7 +13,8 @@ class Site(cit.Site):
         self.url = "http://www.cit.uscourts.gov/SlipOpinions/SlipOps-2010.html"
         self.court_id = self.__module__
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         case_dates = []
         for e in self.html.xpath("//table[3]/tr/td[3][../td/a]"):
             date_string = html.tostring(
@@ -28,13 +30,15 @@ class Site(cit.Site):
             )
         return case_dates
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath("//table[3]//tr/td[1]/a/@href"))
 
     def _get_citations(self):
         return list(self.html.xpath("//table[3]//tr/td[1]/a/text()"))
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         # Exclude confidential rows
         case_names = []
         for e in self.html.xpath("//table[3]/tr[position() > 1]/td[2]"):
@@ -50,7 +54,8 @@ class Site(cit.Site):
             case_names.append(s[:index] if index > -1 else s)
         return case_names
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         statuses = []
         for e in self.html.xpath(
             "//table[3]//tr[position() > 1]/td[2][../td/a]"

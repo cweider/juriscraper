@@ -7,6 +7,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.OpinionSite import OpinionSite
 
@@ -19,7 +20,8 @@ class Site(OpinionSite):
         self.base = '//tr[../tr/th[contains(., "Caption")]]'
         self.should_have_results = True
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath(f"{self.base}/td[1]/a/@href"))
 
     def _get_citations(self):
@@ -29,7 +31,8 @@ class Site(OpinionSite):
             neutral_citations.append(f"20{year} CIT {item_number}")
         return neutral_citations
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         # Exclude confidential rows by ensuring there is a sibling row that
         # contains an anchor (which confidential cases do not)
         case_names = []
@@ -40,7 +43,8 @@ class Site(OpinionSite):
             case_names.append(case_name)
         return case_names
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         statuses = []
         for e in self.html.xpath(f"{self.base}/td[2][../td/a]"):
             s = (
@@ -54,7 +58,8 @@ class Site(OpinionSite):
                 statuses.append("Published")
         return statuses
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         # This does not capture the release dates for the errata documents.
         # The errata release date is listed in column 2. This will use the
         # original release date instead.

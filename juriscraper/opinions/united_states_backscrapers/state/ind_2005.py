@@ -12,6 +12,7 @@ import time
 from datetime import date
 
 from lxml import html
+from typing_extensions import override
 
 from juriscraper.OpinionSite import OpinionSite
 
@@ -22,10 +23,12 @@ class Site(OpinionSite):
         self.url = "http://www.in.gov/judiciary/opinions/previous/archsup.html"
         self.court_id = self.__module__
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         return list(self.html.xpath("//table/tr/td[1]/font/a/text()"))
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         dates = []
         for link_string in self.html.xpath("//table/tr/td[4]/font/a/@href"):
             date_string = link_string.split("/")[-1].split(".")[0][:-2]
@@ -60,7 +63,8 @@ class Site(OpinionSite):
                 print(date_string)
         return dates
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(self.html.xpath("//table/tr/td[4]/font/a/@href"))
 
     def _get_docket_numbers(self):
@@ -69,5 +73,6 @@ class Site(OpinionSite):
             for e in self.html.xpath("//table/tr/td[2]")
         ]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)

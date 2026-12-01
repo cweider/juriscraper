@@ -12,6 +12,8 @@ History:
 import time
 from datetime import date
 
+from typing_extensions import override
+
 from juriscraper.OpinionSite import OpinionSite
 
 
@@ -22,7 +24,8 @@ class Site(OpinionSite):
         self.court_id = self.__module__
         self.my_precedential_statuses = []
 
-    def _get_case_names(self):
+    @override
+    def _get_case_names(self) -> list:
         raw_case_names = self.html.xpath(
             "//table/tr/td[3]/table/tr[4]//table/tr[position() > 1]/td[2]//a/text()"
         )
@@ -37,14 +40,16 @@ class Site(OpinionSite):
                 self.my_precedential_statuses.append("Published")
         return case_names
 
-    def _get_download_urls(self):
+    @override
+    def _get_download_urls(self) -> list:
         return list(
             self.html.xpath(
                 "//table/tr/td[3]/table/tr[4]//table/tr[position() > 1]/td[2]//a/@href"
             )
         )
 
-    def _get_case_dates(self):
+    @override
+    def _get_case_dates(self) -> list:
         dates = []
         for date_string in self.html.xpath(
             "//table/tr/td[3]/table/tr[4]//table/tr[position() > 1]/td[1]//font/text()"
@@ -75,5 +80,6 @@ class Site(OpinionSite):
             )
         ]
 
-    def _get_precedential_statuses(self):
+    @override
+    def _get_precedential_statuses(self) -> list:
         return self.my_precedential_statuses
