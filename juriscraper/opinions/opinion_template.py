@@ -105,31 +105,36 @@ class Site(OpinionSite):
       Remove this comment and any unused methods before submission
     """
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         """
         This is typically of the form ##-####
         """
         return
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         """
         A citation for the case.
         """
         return
 
-    def _get_parallel_citations(self):
+    @override
+    def _get_parallel_citations(self) -> list | None:
         """
         A second citation for the case.
         """
         return
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list | None:
         """
         For the name of the judge authoring the lead opinion
         """
         return
 
-    def _get_lower_courts(self):
+    @override
+    def _get_lower_courts(self) -> list | None:
         """
         If the document is an opinion of an appellate court, then the court
         from which the case was appealed would go here. So, a 9th Circuit
@@ -137,14 +142,16 @@ class Site(OpinionSite):
         """
         return
 
-    def _get_nature_of_suit(self):
+    @override
+    def _get_nature_of_suit(self) -> list | None:
         """
         Some courts provide a NOS code or phrase giving the subject matter
         of the case, such as 'Contract' 'Civil Rights' 'Immigration' etc.
         """
         return
 
-    def _get_summaries(self):
+    @override
+    def _get_summaries(self) -> list | None:
         """
         Some courts provide a summary of the case or the opinion's holding.
         """
@@ -156,27 +163,31 @@ class Site(OpinionSite):
     Remove this comment and any unused methods before submission
     """
 
-    def _get_adversary_numbers(self):
+    @override
+    def _get_adversary_numbers(self) -> list | None:
         """
         Similar to a docket number, but found only in bankruptcy cases.
         """
         return
 
-    def _get_causes(self):
+    @override
+    def _get_causes(self) -> list | None:
         """
         Some courts will give the plaintiff's or appellant's cause of action
         such as 'Employment' 'Trademark' etc.
         """
         return
 
-    def _get_dispositions(self):
+    @override
+    def _get_dispositions(self) -> list | None:
         """
         Affirmed, Reversed, Vacated; if longer than a sentence, should
         probably use _get_summaries instead.
         """
         return
 
-    def _get_docket_attachment_numbers(self):
+    @override
+    def _get_docket_attachment_numbers(self) -> list | None:
         """
         A document appears on a docket. Each line on the docket has a number.
         Item number 12, for example, might be a declaration with several
@@ -184,14 +195,16 @@ class Site(OpinionSite):
         """
         return
 
-    def _get_docket_document_numbers(self):
+    @override
+    def _get_docket_document_numbers(self) -> list | None:
         """
         A document appears on a docket. Each line on the docket has a number.
         Those numbers go here.
         """
         return
 
-    def _get_lower_court_judges(self):
+    @override
+    def _get_lower_court_judges(self) -> list | None:
         """
         If the document is an opinion of an appellate court, then the court
         from which the case was appealed is the lower court. So, a 9th Cir.
@@ -200,7 +213,8 @@ class Site(OpinionSite):
         """
         return
 
-    def _get_lower_court_numbers(self):
+    @override
+    def _get_lower_court_numbers(self) -> list | None:
         """
         If the document is an opinion of an appellate court, then the court
         from which the case was appealed is the lower court. So, a 9th Cir.

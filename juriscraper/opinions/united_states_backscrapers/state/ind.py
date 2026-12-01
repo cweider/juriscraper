@@ -65,14 +65,16 @@ class Site(OpinionSite):
                 )
         return dates
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return list(
             self.html.xpath(
                 "//table/tr/td[3]/table/tr[4]//table/tr[position() > 1]/td[4]//font/text()"
             )
         )
 
-    def _get_lower_court_numbers(self):
+    @override
+    def _get_lower_court_numbers(self) -> list | None:
         return [
             e if e.strip() != "N/A" else ""
             for e in self.html.xpath(

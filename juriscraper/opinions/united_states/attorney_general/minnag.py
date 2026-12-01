@@ -63,7 +63,8 @@ class Site(OpinionSite):
     def _get_case_dates(self) -> list:
         return [opinion["date"] for opinion in self.opinions]
 
-    def _get_summaries(self):
+    @override
+    def _get_summaries(self) -> list | None:
         return [opinion["summary"] for opinion in self.opinions]
 
     @override

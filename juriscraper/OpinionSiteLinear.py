@@ -99,7 +99,8 @@ class OpinionSiteLinear(OpinionSite):
             )
         return [self.status] * len(self.cases)
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return [case["docket"] for case in self.cases]
 
     # optional getters below
@@ -109,79 +110,103 @@ class OpinionSiteLinear(OpinionSite):
             return [case[id] for case in self.cases]
         return None
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list | None:
         return self._get_optional_field_by_id("judge")
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         return self._get_optional_field_by_id("citation")
 
-    def _get_parallel_citations(self):
+    @override
+    def _get_parallel_citations(self) -> list | None:
         return self._get_optional_field_by_id("parallel_citation")
 
-    def _get_summaries(self):
+    @override
+    def _get_summaries(self) -> list | None:
         return self._get_optional_field_by_id("summary")
 
-    def _get_child_courts(self):
+    @override
+    def _get_child_courts(self) -> list | None:
         return self._get_optional_field_by_id("child_court")
 
-    def _get_lower_courts(self):
+    @override
+    def _get_lower_courts(self) -> list | None:
         return self._get_optional_field_by_id("lower_court")
 
-    def _get_lower_court_ids(self):
+    @override
+    def _get_lower_court_ids(self) -> list | None:
         return self._get_optional_field_by_id("lower_court_id")
 
-    def _get_lower_court_judges(self):
+    @override
+    def _get_lower_court_judges(self) -> list | None:
         return self._get_optional_field_by_id("lower_court_judge")
 
-    def _get_lower_court_numbers(self):
+    @override
+    def _get_lower_court_numbers(self) -> list | None:
         return self._get_optional_field_by_id("lower_court_number")
 
-    def _get_nature_of_suit(self):
+    @override
+    def _get_nature_of_suit(self) -> list | None:
         return self._get_optional_field_by_id("nature_of_suit")
 
-    def _get_docket_document_numbers(self):
+    @override
+    def _get_docket_document_numbers(self) -> list | None:
         return self._get_optional_field_by_id("docket_document_number")
 
-    def _get_docket_attachment_numbers(self):
+    @override
+    def _get_docket_attachment_numbers(self) -> list | None:
         return self._get_optional_field_by_id("docket_attachment_number")
 
-    def _get_causes(self):
+    @override
+    def _get_causes(self) -> list | None:
         return self._get_optional_field_by_id("cause")
 
-    def _get_dispositions(self):
+    @override
+    def _get_dispositions(self) -> list | None:
         return self._get_optional_field_by_id("disposition")
 
-    def _get_divisions(self):
+    @override
+    def _get_divisions(self) -> list | None:
         return self._get_optional_field_by_id("division")
 
-    def _get_adversary_numbers(self):
+    @override
+    def _get_adversary_numbers(self) -> list | None:
         return self._get_optional_field_by_id("adversary_number")
 
-    def _get_authors(self):
+    @override
+    def _get_authors(self) -> list | None:
         return self._get_optional_field_by_id("author")
 
-    def _get_per_curiam(self):
+    @override
+    def _get_per_curiam(self) -> list | None:
         return self._get_optional_field_by_id("per_curiam")
 
-    def _get_joined_by(self):
+    @override
+    def _get_joined_by(self) -> list | None:
         return self._get_optional_field_by_id("joined_by")
 
-    def _get_types(self):
+    @override
+    def _get_types(self) -> list | None:
         return self._get_optional_field_by_id("type")
 
-    def _get_other_dates(self):
+    @override
+    def _get_other_dates(self) -> list | None:
         """Goes into OpinionCluster.other_dates, type: string"""
         return self._get_optional_field_by_id("other_date")
 
-    def _get_attorneys(self):
+    @override
+    def _get_attorneys(self) -> list | None:
         """Goes into OpinionCluster.attorneys, type: string"""
         return self._get_optional_field_by_id("attorney")
 
-    def _get_headnotes(self):
+    @override
+    def _get_headnotes(self) -> list | None:
         """Goes into OpinionCluster.headnotes, type: string"""
         return self._get_optional_field_by_id("headnote")
 
-    def _get_content(self):
+    @override
+    def _get_content(self) -> list | None:
         """Goes into Opinion.html or Opinion.plain_text"""
         return self._get_optional_field_by_id("content")
 

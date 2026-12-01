@@ -48,7 +48,8 @@ class Site(OpinionSite):
             )
         ]
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return list(
             self.html.xpath(
                 "//div[@class='row-entry'][position() mod 2 = 1]/span[1]/a/text()"

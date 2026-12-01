@@ -26,7 +26,8 @@ class Site(OpinionSite):
             )
         )
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         neutral_citations = []
         for e in self.html.xpath("//table[3]/tr[position() > 1]/td[1]/font/a"):
             s = html.tostring(e, method="text", encoding="unicode").strip()
@@ -62,7 +63,8 @@ class Site(OpinionSite):
         return case_dates
 
     # Because there can be multiple docket numbers we have to replace some newlines.
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         docket_numbers = []
         for e in self.html.xpath("//table[3]/tr[position() > 1]/td[4]"):
             s = html.tostring(e, method="text", encoding="unicode").strip()

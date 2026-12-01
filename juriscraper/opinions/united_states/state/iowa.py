@@ -58,7 +58,8 @@ class Site(OpinionSite):
     def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_dates)
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return [case["docket"] for case in self.cases]
 
     async def _download_backwards(self, _):

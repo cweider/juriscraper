@@ -67,7 +67,8 @@ class Site(OpinionSite):
     def _get_download_urls(self) -> list:
         return list(self.html.xpath("//table/tr/td[4]/font/a/@href"))
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return [
             html.tostring(e, method="text")
             for e in self.html.xpath("//table/tr/td[2]")

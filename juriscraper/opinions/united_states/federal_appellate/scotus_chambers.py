@@ -142,10 +142,12 @@ class Site(OpinionSite):
     def _get_case_dates(self) -> list:
         return [convert_date_string(case["Date"]) for case in self.cases]
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return [case["Docket"] for case in self.cases]
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list | None:
         return [case["judge"] for case in self.cases]
 
     @override

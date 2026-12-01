@@ -24,7 +24,8 @@ class Site(OpinionSite):
     def _get_download_urls(self) -> list:
         return list(self.html.xpath(f"{self.base}/td[1]/a/@href"))
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         neutral_citations = []
         for t in self.html.xpath(f"{self.base}/td[1]/a/text()"):
             year, item_number = t.split("-")
@@ -82,18 +83,21 @@ class Site(OpinionSite):
                     continue
         return dates
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return [
             html.tostring(e, method="text", encoding="unicode").strip()
             for e in self.html.xpath(f"{self.base}/td[4][../td/a]")
         ]
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list | None:
         judges = []
         for e in self.html.xpath(f"{self.base}/td[5][../td/a]"):
             s = html.tostring(e, method="text", encoding="unicode")
             judges.append(s)
         return judges
 
-    def _get_nature_of_suit(self):
+    @override
+    def _get_nature_of_suit(self) -> list | None:
         return list(self.html.xpath(f"{self.base}/td[6][../td/a]/text()"))

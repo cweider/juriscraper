@@ -41,7 +41,8 @@ class Site(OpinionSite):
             )
         return dates
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return list(
             self.html.xpath(
                 "//table/tr[3]/td[2]/blockquote/table/tbody/tr/td[2]/div/font/a[1]/text()"
@@ -52,7 +53,8 @@ class Site(OpinionSite):
     def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         neutral_citations = []
         for e in self.html.xpath(
             "//table/tr[3]/td[2]/blockquote/table/tbody/tr[position() > 1]/td[4]"

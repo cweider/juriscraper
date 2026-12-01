@@ -105,7 +105,8 @@ class Site(OpinionSite):
                 data.append("")
         return data
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         data = []
         for html_tree in self.html:
             try:
@@ -132,7 +133,8 @@ class Site(OpinionSite):
                 data.append("Unknown")
         return data
 
-    def _get_lower_courts(self):
+    @override
+    def _get_lower_courts(self) -> list | None:
         data = []
         for html_tree in self.html:
             try:

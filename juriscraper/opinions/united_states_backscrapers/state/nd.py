@@ -101,7 +101,8 @@ class Site(nd.Site):
     def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         if self.crawl_date >= date(1998, 10, 1):
             path = '//a/@href[contains(., "/court/opinions/")]'
         else:
@@ -114,7 +115,8 @@ class Site(nd.Site):
                 continue
         return docket_numbers
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         if self.crawl_date < date(1997, 2, 1):
             # Old format, but no neutral cites, thus short circuit the function.
             return None

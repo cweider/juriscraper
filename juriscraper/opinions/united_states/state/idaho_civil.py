@@ -144,7 +144,8 @@ class Site(OpinionSiteLinear):
             return titlecase(f"{plaintiff} vs. {defendant}")
         return ""
 
-    def _get_case_name_shorts(self):
+    @override
+    def _get_case_name_shorts(self) -> list | None:
         # Use the source's polished `title` field instead of the default
         # CaseNameTweaker heuristic, which can't handle Idaho's long
         # all-caps party names.

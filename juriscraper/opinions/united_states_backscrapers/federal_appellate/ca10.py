@@ -49,7 +49,8 @@ class Site(OpinionSite):
             )
         ]
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return list(
             self.html.xpath(f"{self.base}/td[@class='case-no']/text()")
         )
@@ -58,7 +59,8 @@ class Site(OpinionSite):
     def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
-    def _get_lower_courts(self):
+    @override
+    def _get_lower_courts(self) -> list | None:
         return list(self.html.xpath(f"{self.base}/td[@class='origin']/text()"))
 
     async def _download_backwards(self, d):

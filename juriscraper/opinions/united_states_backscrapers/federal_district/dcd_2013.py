@@ -69,7 +69,8 @@ class Site(OpinionSite):
     def _get_precedential_statuses(self) -> list:
         return ["Published"] * len(self.case_names)
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         docket_numbers = []
         rowpath = "//table[2]//tr[position()>0]"
         dktpath = "./td[2]//text()[following-sibling::br]"
@@ -82,7 +83,8 @@ class Site(OpinionSite):
             docket_numbers.extend(docket_number * count)
         return docket_numbers
 
-    def _get_docket_document_numbers(self):
+    @override
+    def _get_docket_document_numbers(self) -> list | None:
         document_numbers = []
         regex = re.compile(r"(\?)(\d+)([a-z]+)(\d+)(-)(.*)")
         for url in self.html.xpath(
@@ -98,7 +100,8 @@ class Site(OpinionSite):
                 document_numbers.append(url)
         return document_numbers
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list | None:
         judges = []
         rowpath = "//table[2]//tr[position()>0]"
         urlpath = "./td[3]/a/@href"
@@ -117,7 +120,8 @@ class Site(OpinionSite):
                 judges.extend([judge] * count)
         return judges
 
-    def _get_nature_of_suit(self):
+    @override
+    def _get_nature_of_suit(self) -> list | None:
         nos = []
         for url in self.html.xpath(
             "//table[2]//tr[position()>0]/td[3]/a/@href"

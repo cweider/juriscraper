@@ -17,7 +17,8 @@ class Site(cit.Site):
     def _get_download_urls(self) -> list:
         return list(self.html.xpath("//table[4]//tr/td[1]//a/@href"))
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         return list(self.html.xpath("//table[4]//tr/td[1]//a/text()"))
 
     @override
@@ -57,7 +58,8 @@ class Site(cit.Site):
                     continue
         return dates
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         return [
             html.tostring(e, method="text", encoding="unicode").strip()
             for e in self.html.xpath(
@@ -65,7 +67,8 @@ class Site(cit.Site):
             )
         ]
 
-    def _get_judges(self):
+    @override
+    def _get_judges(self) -> list | None:
         judges = []
         for e in self.html.xpath(
             "//table[4]//tr[position() > 1]/td[5][../td//a]"
@@ -74,5 +77,6 @@ class Site(cit.Site):
             judges.append(s)
         return judges
 
-    def _get_nature_of_suit(self):
+    @override
+    def _get_nature_of_suit(self) -> list | None:
         return list(self.html.xpath("//table[4]//tr/td[6][../td//a]/text()"))

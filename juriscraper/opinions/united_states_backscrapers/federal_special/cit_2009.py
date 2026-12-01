@@ -32,5 +32,6 @@ class Site(cit_2010.Site):
             )
         return case_dates
 
-    def _get_nature_of_suit(self):
+    @override
+    def _get_nature_of_suit(self) -> list | None:
         return None

@@ -71,7 +71,7 @@ class OpinionSite(AbstractSite):
         for attr in self._all_attrs:
             self.__setattr__(attr, None)
 
-    def _get_adversary_numbers(self):
+    def _get_adversary_numbers(self) -> list | None:
         # Common in bankruptcy cases where there are adversary proceedings.
         return None
 
@@ -86,46 +86,46 @@ class OpinionSite(AbstractSite):
     def _get_case_names(self) -> list:
         raise NotImplementedError("`_get_case_names()` must be implemented.")
 
-    def _get_causes(self):
+    def _get_causes(self) -> list | None:
         return None
 
-    def _get_dispositions(self):
+    def _get_dispositions(self) -> list | None:
         return None
 
-    def _get_divisions(self):
+    def _get_divisions(self) -> list | None:
         return None
 
-    def _get_docket_attachment_numbers(self):
+    def _get_docket_attachment_numbers(self) -> list | None:
         return None
 
-    def _get_docket_document_numbers(self):
+    def _get_docket_document_numbers(self) -> list | None:
         return None
 
-    def _get_docket_numbers(self):
+    def _get_docket_numbers(self) -> list | None:
         return None
 
-    def _get_judges(self):
+    def _get_judges(self) -> list | None:
         return None
 
-    def _get_nature_of_suit(self):
+    def _get_nature_of_suit(self) -> list | None:
         return None
 
-    def _get_citations(self):
+    def _get_citations(self) -> list | None:
         return None
 
-    def _get_parallel_citations(self):
+    def _get_parallel_citations(self) -> list | None:
         return None
 
-    def _get_lower_courts(self):
+    def _get_lower_courts(self) -> list | None:
         return None
 
-    def _get_lower_court_ids(self):
+    def _get_lower_court_ids(self) -> list | None:
         return None
 
-    def _get_lower_court_judges(self):
+    def _get_lower_court_judges(self) -> list | None:
         return None
 
-    def _get_lower_court_numbers(self):
+    def _get_lower_court_numbers(self) -> list | None:
         return None
 
     def _get_precedential_statuses(self) -> list:
@@ -133,34 +133,34 @@ class OpinionSite(AbstractSite):
             "`_get_precedential_statuses()` must be implemented."
         )
 
-    def _get_summaries(self):
+    def _get_summaries(self) -> list | None:
         return None
 
-    def _get_child_courts(self):
+    def _get_child_courts(self) -> list | None:
         return None
 
-    def _get_authors(self):
+    def _get_authors(self) -> list | None:
         return None
 
-    def _get_types(self):
+    def _get_types(self) -> list | None:
         return None
 
-    def _get_joined_by(self):
+    def _get_joined_by(self) -> list | None:
         return None
 
-    def _get_per_curiam(self):
+    def _get_per_curiam(self) -> list | None:
         return None
 
-    def _get_other_dates(self):
+    def _get_other_dates(self) -> list | None:
         return None
 
-    def _get_attorneys(self):
+    def _get_attorneys(self) -> list | None:
         return None
 
-    def _get_headnotes(self):
+    def _get_headnotes(self) -> list | None:
         return None
 
-    def _get_content(self):
+    def _get_content(self) -> list | None:
         return None
 
     def extract_from_text(self, scraped_text: str) -> ExtractedMetaData:

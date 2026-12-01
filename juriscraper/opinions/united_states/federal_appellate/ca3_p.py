@@ -34,7 +34,8 @@ class Site(OpinionSite):
             dates.append(convert_date_string(date_string))
         return dates
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         docket_numbers = []
         for text_string in self.html.xpath("//text()"):
             if not text_string.lower().startswith("filed"):
@@ -54,7 +55,8 @@ class Site(OpinionSite):
                 statuses.append("Unknown")
         return statuses
 
-    def _get_lower_courts(self):
+    @override
+    def _get_lower_courts(self) -> list | None:
         lower_courts = []
         for e in self.html.xpath('//a[contains(@href, "opinarch")]'):
             text_strings = e.xpath("./following-sibling::text()[1]")

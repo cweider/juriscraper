@@ -78,7 +78,8 @@ class Site(OpinionSite):
                 statuses.append("Published")
         return statuses
 
-    def _get_docket_numbers(self):
+    @override
+    def _get_docket_numbers(self) -> list | None:
         docket_numbers = []
         for e in self.html.xpath(self.docket_numbers_path):
             nums = " ".join(i.strip() for i in e.xpath(".//text()"))
@@ -86,7 +87,8 @@ class Site(OpinionSite):
             docket_numbers.append(nums)
         return docket_numbers
 
-    def _get_citations(self):
+    @override
+    def _get_citations(self) -> list | None:
         neutral_citations = None
         if self.neutral_citations_path:
             neutral_citations = []
